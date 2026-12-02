@@ -4,34 +4,32 @@ My daily solutions for [Advent of Code 2026](https://adventofcode.com), written 
 
 ## 📊 Progress
 
-| Day | Title | Solution | Stars |
-| :-: | :--- | :---: | :---: |
-| 01 | [Dusty Shed](./Day_1_Dusty_Shed) | [main.py](./Day_1_Dusty_Shed/main.py) | ⭐⭐ |
-| 02 | *Coming soon* | - | - |
-| 03 | *Coming soon* | - | - |
-| 04 | *Coming soon* | - | - |
-| 05 | *Coming soon* | - | - |
-| 06 | *Coming soon* | - | - |
-| 07 | *Coming soon* | - | - |
-| 08 | *Coming soon* | - | - |
-| 09 | *Coming soon* | - | - |
-| 10 | *Coming soon* | - | - |
-| 11 | *Coming soon* | - | - |
-| 12 | *Coming soon* | - | - |
-| 13 | *Coming soon* | - | - |
-| 14 | *Coming soon* | - | - |
-| 15 | *Coming soon* | - | - |
-| 16 | *Coming soon* | - | - |
-| 17 | *Coming soon* | - | - |
-| 18 | *Coming soon* | - | - |
-| 19 | *Coming soon* | - | - |
-| 20 | *Coming soon* | - | - |
-| 21 | *Coming soon* | - | - |
-| 22 | *Coming soon* | - | - |
-| 23 | *Coming soon* | - | - |
-| 24 | *Coming soon* | - | - |
-| 25 | *Coming soon* | - | - |
-
+| Day | Title                                               |                 Solution                 | Stars |
+|:---:|:----------------------------------------------------|:----------------------------------------:|:--:|
+| 01  |[Dusty Shed](./Day_1_Dusty_Shed)|  [main.py](./Day_1_Dusty_Shed/main.py)   |⭐⭐|
+| 02  |[Fluminting Farmland](./Day_2_Fulminating_Farmland)| [main.py](./Day_2_Fulminating_Farmland)  |⭐⭐|
+| 03  |*Coming soon*|                    -                     |-|
+| 04  |*Coming soon*|                    -                     |-|
+| 05  |*Coming soon*|                    -                     |-|
+| 06  |*Coming soon*|                    -                     |-|
+| 07  |*Coming soon*|                    -                     |-|
+| 08  |*Coming soon*|                    -                     |-|
+| 09  |*Coming soon*|                    -                     |-|
+| 10  |*Coming soon*|                    -                     |-|
+| 11  |*Coming soon*|                    -                     |-|
+| 12  |*Coming soon*|                    -                     |-|
+| 13  |*Coming soon*|                    -                     |-|
+| 14  |*Coming soon*|                    -                     |-|
+| 15  |*Coming soon*|                    -                     |-|
+| 16  |*Coming soon*|                    -                     |-|
+| 17  |*Coming soon*|                    -                     |-|
+| 18  |*Coming soon*|                    -                     |-|
+| 19  |*Coming soon*|                    -                     |-|
+| 20  |*Coming soon*|                    -                     |-|
+| 21  |*Coming soon*|                    -                     |-|
+| 22  |*Coming soon*|                    -                     |-|
+| 23  |*Coming soon*|                    -                     |-|
+| 24  |*Coming soon*|                    -                     |-|
 ## 📁 Repository Structure
 
 Each day has its own dedicated directory containing the solution script, puzzle input, and a local README:
@@ -40,7 +38,10 @@ Each day has its own dedicated directory containing the solution script, puzzle 
 AdventOfCode2026/
 ├── Day_1_Dusty_Shed/
 │   ├── main.py
-│   ├── input.txt
-│   └── README.md
-|
+│   └── input.txt
+│
+├── Day_2_Fulminating_Farmland/
+│   ├── main.py
+│   └── input.txt
+│
 └── README.md
