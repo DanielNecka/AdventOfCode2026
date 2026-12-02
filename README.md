@@ -6,8 +6,8 @@ My daily solutions for [Advent of Code 2026](https://adventofcode.com/), written
 
 | Day | Title                                               |                 Solution                 | Stars |
 |:---:|:----------------------------------------------------|:----------------------------------------:|:--:|
-| 01  |[Dusty Shed](./Day_1_Dusty_Shed)|  [main.py](./Day_1_Dusty_Shed/main.py)   |⭐⭐|
-| 02  |[Fluminting Farmland](./Day_2_Fulminating_Farmland)| [main.py](./Day_2_Fulminating_Farmland/main.py)  |⭐⭐|
+| 01  |[Dusty Shed](https://adventofcode.com/2026/day/1)|  [main.py](./Day_1_Dusty_Shed/main.py)   |⭐⭐|
+| 02  |[Fluminting Farmland](https://adventofcode.com/2026/day/2)| [main.py](./Day_2_Fulminating_Farmland/main.py)  |⭐⭐|
 | 03  |*Coming soon*|                    -                     |-|
 | 04  |*Coming soon*|                    -                     |-|
 | 05  |*Coming soon*|                    -                     |-|

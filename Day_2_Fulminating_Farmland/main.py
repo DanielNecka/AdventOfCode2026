@@ -49,10 +49,10 @@ def rearrangeRobotInstruction(robotInstrucion, field):
             if instruction == best:
                 optimalRout += best
 
-        robotInstrucion = robotInstrucion.replace(best, "")
+        robotInstrucion = robotInstrucion.replace(best, '')
         position = bestPosition
 
     return optimalRout
 
 print(f"Robot moves {countRobotMoves(robotInstrucion, field)} times")
-print(f'Robots moves {countRobotMoves(rearrangeRobotInstruction(robotInstrucion, field), field)} in optimal rout')
+print(f"Robots moves {countRobotMoves(rearrangeRobotInstruction(robotInstrucion, field), field)} in optimal rout")
