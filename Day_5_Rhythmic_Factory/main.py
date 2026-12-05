@@ -1,5 +1,5 @@
-def count(operation):
-    result = 0
+def count(start, operation):
+    result = start
     ope = []
 
     for addend in operation:
@@ -10,10 +10,10 @@ def count(operation):
                 result = int(addend)
             ope = list(str(result))
         elif addend[0] == "*":
-            result *= int(addend[1])
+            result *= int(addend[1:])
             ope = list(str(result))
         elif addend[0] == "/":
-            result //= int(addend[1])
+            result //= int(addend[1:])
             ope = list(str(result))
         elif addend == "bksp":
             if ope:
@@ -31,27 +31,22 @@ def count(operation):
             result = int(str(result).replace(addend[0], addend[3]))
             ope = list(str(result))
 
-    if result not in instruction:
-        instruction[result] = operation
-    elif len(instruction[result]) > len(operation):
-        instruction[result] = operation
+    return result
 
 with open("input.txt", "r") as file:
     buttons = [item for button in file for item in button.strip().replace("[", "").replace("]", "").split(" ")]
 
-possibleInstruction = [[]]
-instruction = {}
+seen = {0}
+to_check = {0}
 
-for i in range(0, len(buttons)):
-    if [buttons[i]] not in possibleInstruction:
-        count([buttons[i]])
+while to_check:
+    number = to_check.pop()
 
-    for x in range(0, len(buttons)):
-        if [buttons[i], buttons[x]] not in possibleInstruction:
-            count([buttons[i], buttons[x]])
+    for button in buttons:
+        new = count(number, [button])
 
-        for y in range(0, len(buttons)):
-            if [buttons[i], buttons[x], buttons[y]] not in possibleInstruction:
-                count([buttons[i], buttons[x], buttons[y]])
+        if len(str(new)) <= 4 and new not in seen:
+            seen.add(new)
+            to_check.add(new)
 
-print(sum(instruction.keys()))
+print(sum(seen))
