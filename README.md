@@ -11,8 +11,8 @@ My daily solutions for [Advent of Code 2026](https://adventofcode.com/), written
 | 03  | [Foggy Forest](https://adventofcode.com/2026/day/3)        |     [main.py](./Day_3_Foggy_Forest/main.py)     |  ⭐⭐   |
 | 04  | [Perilous Pier](https://adventofcode.com/2026/day/4)       |    [main.py](./Day_4_Perilous_Pier/main.py)     |  ⭐⭐   |
 | 05  | [Rhythmic Factory](https://adventofcode.com/2026/day/5)    |   [main.py](./Day_5_Rhythmic_Factory/main.py)   |  ⭐⭐   |
-| 06  | [Obscured Airfield](https://adventofcode.com/2026/day/6)   |  [main.py](./Day_6_Obscured_Airfield/main.py)   |  ⭐⭐   |
-| 07  | [Lava Flows](https://adventofcode.com/2026/day/7)          |                        [main.py](./Day_7_Lava_Flows/main.py)                         |   ⭐    |
+| 06  | [Obscured Airfield](https://adventofcode.com/2026/day/6)   |[main.py](./Day_6_Obscured_Airfield/main.py)|⭐⭐|
+| 07  | [Lava Flows](https://adventofcode.com/2026/day/7)|[main.py](./Day_7_Lava_Flows/main.py)|⭐⭐|
 | 08  | *Coming soon*                                              |                        -                        |   -   |
 | 09  | *Coming soon*                                              |                        -                        |   -   |
 | 10  | *Coming soon*                                              |                        -                        |   -   |
