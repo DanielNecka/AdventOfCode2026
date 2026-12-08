@@ -2,13 +2,19 @@ with open("input.txt", "r") as f:
     file = [line.strip() for line in f]
 
 map = file[0].split(" ")[-1]
-startPoint = int(file[1].split(" ")[-1])
+startPoint = int(file[1].split(" ")[-1]) + 100000000000000
 length = int(file[2].split(" ")[-1])
 
-counter = 0
+password = ""
 
-while len(map) < startPoint + length:
-    counter += 1
-    map += map[counter - 1 : 2 * counter - 1][::-1]
+for i in range(length):
+    p = startPoint - 1 + i
 
-print(map[startPoint - 1 : startPoint - 1 + length])
+    while p >= len(map):
+        counter = (int((8 * (p - len(map)) + 1) ** 0.5) + 1) // 2
+        k = p - (len(map) + counter * (counter - 1) // 2)
+        p = 2 * counter - 2 - k
+
+    password += map[p]
+
+print(password)
