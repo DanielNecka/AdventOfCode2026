@@ -15,7 +15,7 @@ My daily solutions for [Advent of Code 2026](https://adventofcode.com/), written
 | 07  | [Lava Flows](https://adventofcode.com/2026/day/7)          |[main.py](./Day_7_Lava_Flows/main.py)|⭐⭐|
 | 08  | [Word Pass](https://adventofcode.com/2026/day/8)           |[main.py](.Day_8_Word_Pass/main.py)|⭐⭐|
 | 09  | [Peacful Parior](https://adventofcode.com/2026/day/9)      |[main.py](Day_9_Peaceful_Parlor/main.py)|⭐⭐|
-| 10  | *Coming soon*                                              |                        -                        |   -   |
+| 10  | [Icy Expanse](https://adventofcode.com/2026/day/10)        |[main.py](Day_10_Icy_Expanse/main.py)|⭐⭐|
 | 11  | *Coming soon*                                              |                        -                        |   -   |
 | 12  | *Coming soon*                                              |                        -                        |   -   |
 | 13  | *Coming soon*                                              |                        -                        |   -   |
@@ -69,6 +69,10 @@ AdventOfCode2026/
 │   └── input.txt
 │
 ├── Day_9_Peaceful_Parlor/
+│   ├── main.py
+│   └── input.txt
+│
+├── Day_10_Icy_Expanse/
 │   ├── main.py
 │   └── input.txt
 └── README.md

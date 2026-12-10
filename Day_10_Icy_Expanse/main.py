@@ -2,79 +2,102 @@ with open("input.txt") as f:
     file = [line.strip() for line in f]
 
 result = 1
-dp = {0: 0}
-bits = {}
+start = ()
+moves = {}
+dist = {}
+queue = ()
 
 for y in range(len(file)):
     if len(file[y]) > 0:
         for x in range(len(file[y])):
-            x2, y2 = 0, 0
+            if file[y][x] != "#":
+                if file[y][x] == "@":
+                    start += ((x, y),)
+                if file[y][x] == "S":
+                    dist[(x, y)] = 0
+                    queue += ((x, y),)
 
-            if file[y][x] == "@":
-                cx, cy = x, y
-                visited = ((x, y),)
-                d = 0
-                best = {}
-
-                while True:
-                    if d < 4:
-                        nx, ny = cx, cy
-
-                        if d == 0:
-                            ny -= 1
-                        elif d == 1:
-                            ny += 1
-                        elif d == 2:
-                            nx -= 1
-                        else:
-                            nx += 1
-
-                        if file[ny][nx] != "#" and (nx, ny) not in visited:
-                            cx, cy = nx, ny
-                            visited += ((cx, cy),)
-                            d = 0
-
-                            if file[cy][cx] == "S":
-                                if (cx, cy) not in best or len(visited) - 1 < best[(cx, cy)]:
-                                    best[(cx, cy)] = len(visited) - 1
-                        else:
-                            d += 1
-
+                around = ()
+                for nx, ny in ((x, y - 1), (x, y + 1), (x - 1, y), (x + 1, y)):
+                    if file[ny][nx] != "#":
+                        around += ((nx, ny),)
                     else:
-                        if len(visited) == 1:
-                            break
-
-                        ox, oy = cx, cy
-                        visited = visited[:-1]
-                        cx, cy = visited[-1]
-
-                        if oy < cy:
-                            d = 1
-                        elif oy > cy:
-                            d = 2
-                        elif ox < cx:
-                            d = 3
-                        else:
-                            d = 4
-
-                new_dp = {}
-
-                for shelter, length in best.items():
-                    if shelter not in bits:
-                        bits[shelter] = 1 << len(bits)
-
-                    for mask, cost in dp.items():
-                        if not mask & bits[shelter]:
-                            key = mask | bits[shelter]
-                            if key not in new_dp or cost + length < new_dp[key]:
-                                new_dp[key] = cost + length
-
-                dp = new_dp
+                        around += ((x, y),)
+                moves[(x, y)] = around
 
     if len(file[y]) == 0 or y == len(file) - 1:
-        if bits:
-            result *= min(dp.values())
-        dp = {0: 0}
-        bits = {}
+        if start:
+            distance = 0
+
+            while queue:
+                following = ()
+                distance += 1
+
+                for cell in queue:
+                    for near in moves[cell]:
+                        if near not in dist:
+                            dist[near] = distance
+                            following += (near,)
+
+                queue = following
+
+            total = 0
+            for cell in start:
+                total = max(total, dist[cell])
+
+            buckets = {total: {(start, 0)}}
+            best = {start: 0}
+            found = False
+
+            while buckets and not found:
+                total = min(buckets)
+                bucket = buckets[total]
+
+                while bucket:
+                    state, steps = bucket.pop()
+
+                    if steps > best[state]:
+                        continue
+
+                    if steps == total and len(set(state)) == len(state):
+                        done = True
+                        for cell in state:
+                            if dist[cell] != 0:
+                                done = False
+                        if done:
+                            found = True
+                            break
+
+                    steps += 1
+
+                    for d in range(4):
+                        new_state = ()
+                        left = 0
+
+                        for cell in state:
+                            near = moves[cell][d]
+                            new_state += (near,)
+                            if dist[near] > left:
+                                left = dist[near]
+
+                        if new_state not in best or steps < best[new_state]:
+                            best[new_state] = steps
+                            if steps + left not in buckets:
+                                buckets[steps + left] = set()
+                            buckets[steps + left].add((new_state, steps))
+
+                if not found:
+                    del buckets[total]
+
+            if found:
+                print("region:", total, "stany:", len(best), flush=True)
+                result *= total
+            else:
+                print("brak rozwiazania")
+
+            start = ()
+            moves = {}
+            dist = {}
+            queue = ()
 
 print(result)
